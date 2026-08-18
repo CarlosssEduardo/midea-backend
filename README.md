@@ -3,8 +3,8 @@
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring_Boot-F2F4F9?style=for-the-badge&logo=spring-boot)
 ![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=for-the-badge&logo=mongodb&logoColor=white)
-![Apache Maven](https://img.shields.io/badge/Apache%20Maven-C71A36?style=for-the-badge&logo=Apache%20Maven&logoColor=white)
-![Railway](https://img.shields.io/badge/Railway-131415?style=for-the-badge&logo=railway&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=white)
 
 API REST robusta responsável por gerenciar a lógica de negócios, banco de dados e regras de operação da Central Logística (Estrela Assistência Técnica / Midea).
 
@@ -16,28 +16,28 @@ Este projeto nasceu de uma necessidade crítica na operação logística: **a fa
 
 Como **Supervisor de Logística**, iniciei o controle da operação "arrumando a casa" através da criação de um ecossistema baseado em planilhas Excel avançadas. Contudo, com o aumento do volume diário de dados, a atualização manual tornou-se um gargalo operacional inviável.
 
-Para resolver o meu próprio problema e automatizar o setor, desenvolvi esta API em **Spring Boot**. O grande diferencial deste backend é a sua capacidade de "ingerir" e interpretar as planilhas Excel que minha equipe já utilizava. Usando a biblioteca **Apache POI**, a API extrai os dados brutos de *Carga Histórica* e *Planilha Diária*, trata os dados, aplica regras de negócio (como evitar duplicidade e mesclar históricos logísticos) e salva tudo de forma não relacional no **MongoDB**.
+Para resolver o meu próprio problema e automatizar o setor, desenvolvi esta API em **Spring Boot**. O grande diferencial deste backend é a sua capacidade de "ingerir" e interpretar as planilhas Excel que minha equipe já utilizava. Usando a biblioteca **Apache POI**, a API extrai os dados brutos de *Carga Histórica* e *Planilha Diária*, trata os dados, aplica regras de negócio e salva tudo de forma não relacional no **MongoDB**.
 
 ## ✨ Arquitetura e Funcionalidades
 
 - 📊 **Integração com Excel:** Endpoints construídos com `MultipartFile` que realizam o parse completo de arquivos `.xlsx` e `.xls`.
 - 🧠 **Motor de Regras de Negócio:** Algoritmo interno que avalia strings "sujas" do Excel ("Separada", "Em trânsito", "Aguardando") e as converte para `Enums` padronizados dentro da API.
-- ⏱️ **Cálculos de SLA e Produtividade:** Rotas preparadas para retornar agregações de dias em atraso, contagem de SLA e filtragem avançada por região/técnicos para o Frontend.
-- 🗄️ **MongoDB Nativo:** Estrutura de dados baseada na anotação `@Document`, totalmente otimizada para buscas rápidas e flexibilidade de campos (NoSQL).
-- 🌐 **Configuração de CORS e Nuvem:** Preparado nativamente para receber requisições de Frontends hospedados em nuvem (ex: Vercel) e fallback inteligente de variáveis de ambiente.
+- ⏱️ **Cálculos de SLA e Produtividade:** Rotas preparadas para retornar agregações de dias em atraso, contagem de SLA e filtragem avançada por região/técnicos.
+- 🗄️ **MongoDB Nativo:** Estrutura de dados baseada na anotação `@Document`, totalmente otimizada para buscas rápidas.
+- 🐳 **Dockerização e Nuvem:** Aplicação conteinerizada via `Dockerfile` multistage, otimizada para deploy escalável no **Render**.
 
 ## 🚀 Tecnologias Utilizadas
 
 * **Linguagem:** Java 17+
 * **Framework:** Spring Boot 3
-* **Banco de Dados:** Spring Data MongoDB
+* **Banco de Dados:** MongoDB Atlas (Cloud)
+* **Conteinerização:** Docker
+* **Deploy:** Render
 * **Processamento de Arquivos:** Apache POI
-* **Gerenciamento de Dependências:** Maven
-* **Hospedagem:** Railway
 
 ## 🔐 Variáveis de Ambiente
 
-O projeto utiliza fallback inteligente. Para rodar em produção (como no Railway), é necessário configurar a seguinte variável. Caso não exista, o sistema assumirá o ambiente local.
+O projeto utiliza fallback inteligente. Para rodar em produção (como no Render), é necessário configurar a seguinte variável:
 
 | Variável | Descrição | Default (Local) |
 | :--- | :--- | :--- |
