@@ -57,4 +57,4 @@ O projeto utiliza fallback inteligente. Para rodar em produção (como no Render
 
 1. Clone este repositório:
    ```bash
-   git clone [https://github.com/SEU_USUARIO/midea-backend.git](https://github.com/SCarlosssEduardo/midea-backend.git)
+   git clone [https://github.com/SEU_USUARIO/midea-backend.git](https://github.com/CarlosssEduardo/midea-backend.git)
